@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبار الوحدات ٦ - ١١</title>
+<meta name="claude:search" content="اختبار تدريبي تفاعلي لأسئلة اللغة الإنجليزية مقسم حسب الوحدات من 6 إلى 11. تختار الوحدة وتجاوب وتشوف درجتك وتعيد الأسئلة الخاطئة.">
+<style>
+:root{--bg:#f2f6f7;--card:#fff;--ink:#14333b;--line:#c5dce1;--q:#d5eaee;--a:#0d6e7e;--ok:#1d7a45;--no:#b3362b;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c20;--card:#182a30;--ink:#e6f1f3;--line:#2e4a52;--q:#1f3940;--a:#5cc3d3;--ok:#6ed297;--no:#ff8d80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1c20;--card:#182a30;--ink:#e6f1f3;--line:#2e4a52;--q:#1f3940;--a:#5cc3d3;--ok:#6ed297;--no:#ff8d80;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:16px}
+h1{font-size:1.4rem;margin:.3em 0}
+button{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;width:100%;margin-top:10px}
+button:focus-visible{outline:3px solid var(--a)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid button{margin:0;padding:22px 8px;font-weight:700}
+.grid small{display:block;font-weight:400}
+.q{background:var(--q);border-radius:12px;padding:18px;margin:12px 0;text-align:start}
+.ok{border-color:var(--ok);color:var(--ok);font-weight:700}
+.no{border-color:var(--no);color:var(--no)}
+progress{width:100%;accent-color:var(--a)}
+</style></head><body><main id="m"></main>
+<script>
+// MCQ: question|correct|wrong...   TF: statement|T or F
+const U={
+6:`________ you hear the dialling tone, dial the number.|When|Before|If
+If the line is ________, you should wait a few minutes and try calling again.|engaged (busy)|clear|direct
+If you want to check details with someone in another department, you can make an ________ call.|internal|external|international
+If you want to make an external call, first listen for the ________.|dialling tone|voicemail|engaged tone
+To call someone within the same company, you need to dial their ________.|extension|country code|direct line
+To connect an outside caller to another person in the office, you ________ the call.|transfer|hang up|press 9
+When a colleague doesn't answer an internal call, press INT to ________ to the outside caller.|return|hang up|transfer
+When my phone rings, I usually leave it to go to ________.|voicemail|discount|invoice
+When Peter calls, ________ him I will be back in 10 minutes.|tell|told|telling
+Which phrase is used to clarify or confirm information during a conversation?|Can I just clarify...?|See you next week.|I am not interested.
+According to the phone instructions: "If you want to make an external call, press 9".|T
+An "internal call" is a call made to someone outside the company.|F
+"Can I just check your email address?" is a polite phrase used to clarify information.|T
+"Hang up" means to put down the phone and end the call.|T
+If a customer knows the extension number of an employee, they cannot call them directly and must talk to the receptionist first.|F
+"Pick up the phone" means to answer the phone.|T
+The word "If" is used when an event is 100% certain to happen, while "When" is used for uncertain events.|F
+When a colleague answers the phone, you should explain there is an external call and then hang up to transfer it.|T`,
+7:`According to the text, when is NOT usually a good time to phone someone?|Around lunchtime|At 10:00 AM|In the afternoon
+Before you call, make a list of things to say so that you don't ________ anything.|forget|spell|write
+If you decide not to leave a message, you can say: "I'll ________ again later."|ring|connect|answer
+If you need to say more information than a short message allows, it may be better to ________.|send an email|call 5 times|speak faster
+If you want to leave a message, you ask: "Could you ________ him/her a message?"|give|make|tell
+To ask for the caller's identity politely, you say: "May I ask who's ________?"|calling|ringing|speaking
+To connect a caller to another person, you say: "I'll ________ you through."|put|hold|ring
+"This is Pedro Mays ________ DFD."|from|with|at
+When explaining that the line is busy, you say: "His line's ________ right now."|engaged / busy|clear|off
+When leaving a message, you should spell ________.|any difficult words|every single word|only your phone number
+When leaving a voicemail for someone you KNOW WELL, you should say your name because he/she ________.|may not recognize your voice|will not answer the call|forgot your phone number
+"I'm afraid she's ________ at the moment."|in a meeting|putting through|calling back
+When you call another country, you should think about ________ in that country.|what time it is|the language|the weather
+Which phrase is used to ask the caller to wait?|Just a moment, please.|I'll put you through.|Can I take a message?
+"I'll connect you" means you are asking the caller to leave a message.|F
+You can use "I'm afraid he's not at his desk at the moment" to say he is unavailable.|T
+"Could you hold, please?" is used to ask the caller to wait on the line.|T
+A good voicemail message includes when and how to contact you (email/phone number).|T
+"Would you like to leave a message?" is an offer made by the person answering the phone.|T
+You should phone someone very early or very late in the working day because it is always a good time.|F`,
+8:`Future plan: "The managers _____ next month because of the holidays."|are not meeting|not meeting|don't meeting
+"Could we _____ it for another day?"|reschedule|cancel|start
+"I've got plans, but I can _____ them."|cancel|see|suit
+"_____ does Wednesday sound?"|How|When|What
+"I _____ make it then." (refusal)|can't|do|am
+"Can you _____ Thursday?"|make or do|see|suit
+"I'm _____ my flight has been delayed."|afraid|ok|busy
+If someone says "Tuesday suits me", it means:|They are available on Tuesday|They want to cancel Tuesday|They are too busy on Tuesday
+If your bags went to the wrong place, you say:|My luggage is missing|I'm running late|The train is delayed
+"I'm tied up" means:|I am busy|I am on my way|I am free and available
+"We're stuck in traffic" means:|We can't move because there are so many cars|The meeting is postponed|I don't know which way to go
+We use the present continuous (be + -ing) to talk about|Definite plans for the future|Past events|Daily routines
+What does "The meeting was postponed" mean?|The meeting will now happen at a later time|The meeting is canceled completely|The meeting started early
+Which phrase is used to make a suggestion for an appointment?|How about Tuesday|I'm free all day|I have another appointment
+Which phrase is used when making a suggestion?|Does Monday suit you?|I can't make it then.|Four o'clock's fine.
+Which phrase means you are available to meet?|I'm free all day Wednesday|I'm tied up Tuesday|I'm out in the morning
+Which phrase means you are NOT available?|I'm tied up Thursday morning|Four o'clock's fine|Monday's good for me
+"I can't make it then" means that the proposed time suits you well.|F
+"Monday's good for me" is a way of saying you are available.|T
+"I'm free all day Wednesday" means you cannot make the meeting on Wednesday.|F
+"Could we meet next week?" is used to say that you are not available.|F
+"I'm tied up Wednesday" means you are busy on Wednesday.|T`,
+9:`What does "circulate the agenda" mean?|Distribute the meeting agenda|Fix a time limit|Book a restaurant|Cancel the meeting
+What does "I'd rather" express?|A preference|An interruption|A conclusion|An apology
+What does "minutes" refer to in organizing meetings?|The meeting records|The participants' names only|The meeting room|The finishing time
+What does "notify the participants" mean?|Inform the attendees|Interrupt the speaker|Change the agenda|Prepare refreshments
+What is the purpose of a meeting?|To discuss plans|To cancel work|To finish a holiday|To avoid colleagues
+Which expression is used to ask for clarification?|Sorry, I didn't quite catch that.|I'm free on Monday.|That's our decision.|Sure, go ahead.
+Which expression is used to check someone's availability?|Can you tell me your availability?|Let's go ahead.|Sorry to interrupt you.|What do you think?
+Which expression is used to review what people have said?|Let me just go over that.|Please book a room.|Can I just say something?|I'd prefer Friday.
+Which phrase is used to ask permission to speak?|Can I make a suggestion?|I'm not sure about that.|The meeting takes place.|Check people's availability.
+Which phrase is used to invite opinions?|What are your thoughts on this?|I'm not available.|Let me go over that.|Set a time limit.
+Which word completes the collocation: "_____ a room"?|Book|Send out|Check|Prepare
+"_____ refreshments"|Organize|Circulate|Notify|Set
+"_____ the minutes"|Prepare|Book|Fix|Check
+"Can I make a suggestion?" is used to ask permission to speak.|T
+"Does everyone agree?" is used to ask about agreement.|T
+"I'd rather" is used to express a preference.|T
+"I'm free on Monday" means that the speaker is unavailable on Monday.|F
+"Let me just go over that" can be used to review what has been said.|T
+"Organize refreshments" means arranging drinks and light food for a meeting.|T
+"Sorry to interrupt you, but..." can be used to interrupt someone politely.|T
+"What do you think?" is used to invite opinions.|T
+"Agenda" refers to the list of topics to be discussed at a meeting.|T`,
+10:`First Conditional: "If you ______ the agenda, I will circulate it."|prepare|will prepare|preparing|prepared
+Choose the correct response to accept a task:|No problem.|I'd rather not.|I'm afraid I can't.|I don't have time.
+"If I pay for your petrol, ______ you give me a lift?"|will|do|did|are
+"Could you ______ the emails from the website?"|check|checks|checked|checking
+In the First Conditional, the "if" clause uses:|Present tense|Future form (will)|Past tense|Continuous tense
+"No shipping costs" means:|You don't pay anything for us to send it to you.|We reduce the price by 10%.|We will repair it free after guarantee.|Pay after 60 days.
+What does a "10% discount" mean?|We will reduce the price.|You don't pay shipping costs.|We will bring it in two days.|We will repair the product free.
+What does "Fast delivery" mean?|We can bring it to you in two days.|You don't have to pay for 60 days.|Extended warranty.|Free service contract.
+Which phrase is used to offer to do something?|Do you want me to...?|Can you do this?|Would you mind...?|Could you help me?
+Which phrase is used to reject a task politely?|I'd rather not, if possible.|Yes, that's fine.|Sure.|All right.
+"60 days credit terms" means you don't have to pay for 60 days.|T
+"Do you want me to...?" is used when asking someone else to do a task.|F
+"Extended warranty" means repairing the product free after the standard guarantee ends.|T
+"Free service contract" means we will repair the product free.|T
+"I'd prefer not to..." is a polite way to reject a task.|T
+"I might not have time to do that" is used to accept a request.|F
+In First Conditional, we use "will" in the "if" part (e.g., If I will prepare...).|F
+"No problem" is used to accept a task.|T`,
+11:`What is the currency used in Japan?|yen|rand|peso|euro
+What is the currency used in Mexico?|peso|krona|lira|franc
+What is the currency used in Sweden?|krona|peso|dollar|rand
+What is the currency used in Turkey?|lira|pound|franc|rouble
+What is the symbol for the US dollar?|$|€|¥|£
+When asking about the cost of exchanging money, you can ask:|What's the exchange rate?|What time is the meeting?|Who is the manager?|Where is the agenda?
+When paying by bank transfer, which detail is needed?|Sort code|Cardholder's name|Security number|Expiry date
+When paying by credit card, "expiry date" means:|The date the card stops working|The card owner's name|The date the card was issued|The account number
+How is the year 1994 usually pronounced?|nineteen ninety-four|ninety-four nineteen|one thousand nine hundred ninety-four|nine nine four
+When writing 1,000, we usually use a ______ to show thousands.|comma|dot|dash|slash
+Which payment method requires asking "And do I need to quote a reference number?"|Paying by bank transfer|Paying by credit card|Paying by cash|Exchanging dollars
+Which phrase asks about commission at a currency exchange?|Is there a commission charge?|Can you open the door?|What is your name?|Where is the room?
+Which question is asked when paying by cheque?|Can I pay by cheque?|What's the security number?|Can I have the card number?|What's the expiry date?
+Which question is used when paying by credit card?|What's the cardholder's name, please?|Who is it payable to?|What's the sort code?|What's the account name?
+Which symbol represents the UK pound?|£|€|¥|$
+The year 2007 is pronounced "two thousand and seven".|T
+The symbol for the euro is $.|F
+The symbol for the Turkish lira is TL.|T
+You can pay by credit card, bank transfer, or cheque for business payments.|T`};
+const m=document.getElementById('m');
+let list,i,score,wrong,name;
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const parse=k=>U[k].split('\n').map(l=>l.split('|'));
+function el(t,txt,p=m){const e=document.createElement(t);e.textContent=txt;p.append(e);return e}
+function btn(t,f,p){const b=el('button',t,p);b.onclick=f;return b}
+function home(){
+ m.textContent='';el('p','ادعولي SDM').style.cssText='text-align:center;font-size:1.3rem;font-weight:700;color:var(--a)';
+ el('h1','اختار الوحدة');
+ const g=el('div','');g.className='grid';
+ for(const k in U){const b=btn('الوحدة '+ar(k),()=>start(parse(k),'الوحدة '+ar(k)),g);el('small',ar(parse(k).length)+' سؤال',b)}
+ btn('اختبار شامل عشوائي (٣٠ سؤال)',()=>start(mix(Object.keys(U).flatMap(parse)).slice(0,30),'شامل'));
+}
+function start(l,n){list=l;name=n;i=score=0;wrong=[];show()}
+function show(){
+ m.textContent='';scrollTo(0,0);
+ if(i==list.length)return end();
+ const [q,...r]=list[i],tf=r.length==1;
+ el('div',name+' · سؤال '+ar(i+1)+' من '+ar(list.length));
+ const p=el('progress','');p.max=list.length;p.value=i;
+ el('div',q).setAttribute('dir','ltr');m.lastChild.className='q';
+ const right=tf?(r[0]=='T'?'صح':'خطأ'):r[0];
+ const all=(tf?['صح','خطأ']:mix(r)).map(o=>{const b=btn(o,()=>{
+  all.forEach(x=>{x.disabled=true;if(x.textContent==right)x.className='ok'});
+  if(o==right)score++;else{b.className='no';wrong.push(list[i])}
+  btn(i+1==list.length?'اعرض النتيجة':'السؤال التالي',()=>{i++;show()}).focus();
+ });b.dir='auto';return b});
+ btn('رجوع للوحدات',home);
+}
+function end(){
+ el('h1',name+': درجتك '+ar(score)+' من '+ar(list.length));
+ if(wrong.length){const w=wrong;btn('أعد الأسئلة الخاطئة ('+ar(w.length)+')',()=>start(mix(w),name))}
+ else el('p','كل إجاباتك صحيحة.');
+ btn('رجوع للوحدات',home);
+}
+home();
+</script></body></html>
