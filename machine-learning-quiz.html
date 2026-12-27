@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبار تعلّم الآلة APDA 3210</title>
+<meta name="claude:search" content="اختبار تفاعلي بالعربي لمقرر تعلّم الآلة APDA 3210 يغطي تسع محاضرات. يختار الطالب المحاضرة ويجيب على أسئلة اختيار من متعدد مع شرح فوري وإعادة للأخطاء.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+:root{--bg:#f3f8f8;--card:#fff;--ink:#102a33;--teal:#0b6e70;--line:#cfe0e0;--ok:#d9f2df;--no:#fbe0dc;--note:#fdf1e3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b1f;--card:#14272c;--ink:#e4f1f1;--teal:#5cc7c4;--line:#2b464c;--ok:#1d4a30;--no:#55282a;--note:#3b2f1f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1b1f;--card:#14272c;--ink:#e4f1f1;--teal:#5cc7c4;--line:#2b464c;--ok:#1d4a30;--no:#55282a;--note:#3b2f1f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,Tahoma,sans-serif}
+main{max-width:620px;margin:auto;padding:18px}
+h1{color:var(--teal);font-size:26px;margin:8px 0}
+button{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;width:100%;margin:5px 0;text-align:start;cursor:pointer;unicode-bidi:plaintext}
+button:focus-visible{outline:3px solid var(--teal)}
+button.ok{background:var(--ok)}button.no{background:var(--no)}
+.main{background:var(--teal);color:var(--bg);text-align:center;font-weight:700}
+.q{font-size:20px;font-weight:700;margin:16px 0;unicode-bidi:plaintext}
+.e{background:var(--note);border-radius:10px;padding:10px 14px;margin:8px 0;unicode-bidi:plaintext}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// كل سؤال: السؤال | الصحيح | خطأ | خطأ | خطأ | الشرح
+const L=[
+["مقدمة",`
+ما المقصود بـ Generalization؟|تطبيق ما تعلّمه النموذج على بيانات جديدة|حفظ أمثلة التدريب كلها|كتابة القواعد يدوياً|تقليل عدد الخصائص|الهدف الأداء على بيانات لم يرها.
+ماذا نعطي الحاسوب في التعلّم الخاضع للإشراف؟|البيانات والإجابات الصحيحة|القواعد والبيانات|البيانات دون تسميات|القواعد والإجابات|يستنتج القواعد من الأمثلة المسماة، عكس البرمجة التقليدية.
+توقع سعر منزل مسألة:|Regression|Classification|Clustering|Association|المخرج قيمة عددية مستمرة.
+أي خوارزمية للتجميع؟|DBSCAN|SVM|Apriori|Logistic Regression|للتجميع: K-Means و DBSCAN.
+أي دالة تعرض عدد القيم المفقودة؟|df.isnull().sum()|df.head()|df.describe()|model.fit()|isnull تحدد المفقود و sum تعدّه.`],
+["التدريب والتقييم",`
+أي مما يلي Hyperparameter؟|Learning Rate|Weights|القيمة المتوقعة|قيمة الخسارة|نختاره قبل التدريب، أما الأوزان فيتعلمها النموذج.
+ما هو الـ Epoch؟|مرور كامل على كل بيانات التدريب|جزء صغير من البيانات|تحديث وزن واحد|اختبار النموذج مرة|الجزء الصغير اسمه Batch.
+متى يوقف Early Stopping التدريب؟|عند تدهور أداء التحقق|عند انخفاض خسارة التدريب|بعد أول Batch|عند زيادة حجم البيانات|يحد من فرط التعلم.
+دالة الخسارة المناسبة للتصنيف:|Cross-Entropy Loss|Mean Squared Error|Silhouette|Lift|و MSE للانحدار.
+أي مما يلي Data Leakage؟|حساب إحصاءات التحجيم قبل تقسيم البيانات|تقسيم البيانات أولاً|استخدام random_state|استخدام Early Stopping|معلومات الاختبار تتسرب إلى التدريب.
+في Iris (150 عينة) مع test_size=0.20، كم عينة للاختبار؟|30|20|50|120|20% من 150 تساوي 30، والتدريب 120.
+وظيفة stratify=y:|الحفاظ على نسب الفئات|تثبيت التقسيم|تحجيم الخصائص|حذف القيم المتطرفة|تثبيت التقسيم وظيفة random_state.`],
+["هندسة الخصائص",`
+تحويل العمر إلى فئات عمرية:|Binning|Imputation|Aggregation|PCA|يحوّل القيم المستمرة إلى فئات.
+المتغير الترتيبي Ordinal مثاله:|مستويات التعليم|الألوان|العمر بالسنوات|نعم أو لا|له ترتيب طبيعي.
+عيب Label Encoding مع الألوان:|يوحي بترتيب وهمي|ينشئ أعمدة كثيرة|يحذف الفئات|يولد قيماً مفقودة|لذلك نستخدم One-Hot.
+نتيجة Standardization على بيانات التدريب:|متوسط 0 وانحراف معياري 1|قيم بين 0 و 1|متوسط 1 وانحراف 0|قيم صحيحة فقط|z = (x − μ) / σ
+بـ Min-Max: x=30 و min=10 و max=50، الناتج:|0.5|0.4|0.6|20|(30−10)/(50−10) = 0.5
+ماذا يفعل Capping؟|يضع حداً للقيم المتطرفة مع بقاء عدد السجلات|يحذف السجلات المتطرفة|يعوّض المفقود بالمتوسط|يقلل الأبعاد|لا يحذف أي سجل.`],
+["الانحدار",`
+فعلي 260,000 ومتوقع 250,000، كم الـ Residual؟|+10,000|−10,000|510,000|0|الفعلي ناقص المتوقع.
+دالة Sigmoid تُخرج قيمة:|بين 0 و 1|بين −1 و 1|أي عدد حقيقي|0 أو 1 فقط|σ(z) = 1/(1+e⁻ᶻ)
+احتمال 0.50 وعتبة 0.50، القرار:|Class 1|Class 0|لا قرار|حذف العينة|أكبر من العتبة أو يساويها يعني Class 1.
+ماذا ترجع predict_proba؟|احتمالات الفئات|الفئة فقط|معاملات النموذج|دقة النموذج|مثل (0.18, 0.82).
+ما هو RMSE؟|الجذر التربيعي لـ MSE|متوسط الخطأ المطلق|مربع MAE|نسبة التباين المفسر|وصغره يعني أخطاء أقل.`],
+["التعقيد والتنظيم",`
+خطأ تدريب منخفض جداً وخطأ اختبار مرتفع:|Overfitting|Underfitting|Good Fit|High Bias|تعلّم تفاصيل التدريب والضوضاء.
+نموذج خطي بسيط لبيانات شديدة اللاخطية يعاني من:|انحياز مرتفع|تباين مرتفع|تسرب بيانات|فرط تعلم|افتراضاته غير مناسبة.
+زيادة تعقيد النموذج عادةً:|تقلل الانحياز وترفع التباين|ترفع الانحياز وتقلل التباين|تقلل الاثنين|ترفع الاثنين|هذه هي موازنة Bias–Variance.
+أي تنظيم قد يصفّر بعض المعاملات؟|Lasso (L1)|Ridge (L2)|Standardization|Bagging|فيختار الخصائص تلقائياً.
+خصائص مترابطة ونريد الاحتفاظ بها:|Ridge (L2)|Lasso (L1)|حذف عشوائي|Label Encoding|يقلص المعاملات ويبقيها عادةً.`],
+["التصنيف",`
+اختيار عدة تسميات لصورة واحدة:|Multilabel|Multiclass|Binary|Regression|مثل شخص وسيارة وطريق معاً.
+صيغة Precision:|TP / (TP + FP)|TP / (TP + FN)|(TP + TN) / الكل|TN / (TN + FP)|كم من تنبؤاتنا الإيجابية صحيح.
+TP=40 و FN=10، كم Recall؟|0.80|0.40|0.75|0.25|40/(40+10) = 0.8
+P=0.5 و R=1، كم F1 تقريباً؟|0.67|0.75|0.50|1.50|2×0.5×1 / 1.5 ≈ 0.67
+أقرب النقاط للحد الفاصل في SVM:|Support Vectors|Centroids|Leaf Nodes|Outliers|SVM يختار أكبر هامش.
+معيار Gini في شجرة القرار يقيس:|نقاء التقسيم|عمق الشجرة|معدل التعلم|المسافة بين النقاط|يساعد على اختيار السؤال.`],
+["النماذج المجمعة",`
+قرارات ثلاثة نماذج 1,1,2 في Hard Voting:|Class 1|Class 2|تعادل|المتوسط 1.33|تفوز الأغلبية.
+Soft Voting يعتمد على:|متوسط أو مجموع الاحتمالات|عدد الأصوات فقط|أفضل نموذج فقط|آخر نموذج|ثم تفوز الفئة الأعلى.
+Bootstrap Sampling هو سحب عينات:|مع الإرجاع|دون إرجاع|مرتبة زمنياً|من الاختبار|لذلك قد يتكرر السجل.
+Random Forest تساوي:|Bagged Trees مع اختيار عشوائي للخصائص|Boosted Trees فقط|شجرة واحدة عميقة|K-Means مع أشجار|العشوائية تقلل تشابه الأشجار.
+ما الذي يميز Boosting؟|كل مرحلة تعتمد على السابقة|النماذج مستقلة ومتوازية|نموذج واحد فقط|لا يحتاج تدريباً|أما Bagging فمستقل.
+AdaBoost يزيد الاهتمام بـ:|الأمثلة التي أخطأت فيها المراحل السابقة|الأمثلة الصحيحة|الخصائص العددية|بيانات الاختبار|و Gradient Boosting يقلل الخطأ المتبقي.`],
+["تحليل الارتباط",`
+10 معاملات، العصير والخبز معاً في 5. الـ Support:|0.50|0.83|0.90|0.60|5/10
+العصير في 6 ومعه الخبز في 5. Confidence لـ Juice → Bread:|≈0.83|0.50|≈0.56|0.60|5/6
+Confidence = 0.83 و Support للخبز = 0.90. الـ Lift:|≈0.92|≈1.08|≈0.75|≈1.73|أقل من 1. (بالأرقام الدقيقة 5/6 ÷ 0.9 ≈ 0.93)
+Lift = 1 يعني:|لا يظهر ارتباط|ارتباط إيجابي|ارتباط سلبي|ثقة 100%|أكبر من 1 إيجابي وأقل منه سلبي.
+إذا كانت مجموعة غير متكررة، Apriori:|يستبعد كل المجموعات الأكبر التي تحتويها|يستبعد كل الأصغر منها|يعيد حسابها|يقلل minsup|هذا هو Pruning.`],
+["K-Means",`
+Clustering يتعلم من بيانات:|بلا تسميات|مسماة مسبقاً|عددية مستهدفة|مختبرة فقط|تعلّم غير خاضع للإشراف.
+المسافة الإقليدية بين (0,0) و (3,4):|5|7|25|1|الجذر التربيعي لـ 9+16
+Centroid للنقاط (2,4) (4,6) (6,8):|(4,6)|(6,9)|(2,4)|(5,6)|متوسط كل إحداثي.
+ترتيب خطوات K-Means:|اختيار K ثم Assignment ثم Update والتكرار|Update ثم اختيار K|Assignment ثم اختيار K|Pruning ثم Update|يتوقف عند استقرار النتيجة.
+Silhouette سالب يعني:|النقطة قد تكون أقرب لمجموعة أخرى|النقطة منسجمة تماماً|النقطة هي المركز|K = 0|المدى من −1 إلى +1.
+لماذا نوحّد مقاييس العمر والدخل قبل التجميع؟|حتى لا يهيمن الدخل على المسافة|لزيادة K|لإضافة تسميات|لحذف العمر|نطاق الدخل أكبر بكثير.`]
+];
+const all=L.flatMap(([n,t],i)=>t.trim().split('\n').map(r=>({i,p:r.split('|')})));
+const app=document.getElementById('app');
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function el(tag,text,cls,fn){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;if(fn)e.onclick=fn;app.append(e);return e}
+function home(){app.innerHTML='';
+el('h1','اختبار تعلّم الآلة');el('p','عمكم هيثم');el('p','اختر محاضرة، أو اختبر نفسك في كل شي.');
+el('button',`كل المحاضرات (${all.length} سؤال)`,'main',()=>run(all));
+L.forEach(([n],i)=>{const s=all.filter(q=>q.i==i);el('button',`${i+1}. ${n} (${s.length})`,'',()=>run(s))})}
+function run(set){const qs=mix([...set]),wrong=[];let k=0;
+const show=()=>{app.innerHTML='';scrollTo(0,0);
+if(k==qs.length){el('h1',`نتيجتك ${qs.length-wrong.length} من ${qs.length}`);
+if(wrong.length)el('button',`أعد الأسئلة الغلط (${wrong.length})`,'main',()=>run(wrong));else el('p','كلها صح، ما شاء الله.');
+el('button','الرئيسية','',home);return}
+const q=qs[k],[t,c,a,b,d,x]=q.p;
+el('div',`سؤال ${k+1} من ${qs.length} — محاضرة ${q.i+1}`);el('div',t,'q');
+let done=false;
+const btns=mix([c,a,b,d]).map(o=>el('button',o,'',function(){if(done)return;done=true;
+if(o!==c){wrong.push(q);this.className='no'}
+btns.find(z=>z.textContent===c).className='ok';
+el('div',(o===c?'صح. ':'خطأ. ')+x,'e').setAttribute('role','status');
+el('button','التالي','main',()=>{k++;show()}).scrollIntoView({block:'nearest'})}));
+el('button','الرئيسية','',home)};
+show()}
+home();
+</script>
+</body>
+</html>
